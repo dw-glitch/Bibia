@@ -1,0 +1,139 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-magenta: #E600E6;
+  --light-magenta: #FF66FF;
+  --hot-magenta: #FF00FF;
+  --deep-magenta: #CC00CC;
+  --pale-magenta: #FFE6FF;
+  --magenta: #FF00FF;
+  --white: #FFFFFF;
+  --light-gray: #F8F8F8;
+  --gray: #E8E8E8;
+  --dark-gray: #666666;
+  --text-dark: #333333;
+  --accent: #FF33FF;
+  --shadow: 0 2px 10px rgba(255, 0, 255, 0.2);
+  --shadow-lg: 0 4px 20px rgba(255, 0, 255, 0.3);
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #FFE6FF 0%, #FF66FF 50%, #E600E6 100%);
+  color: var(--text-dark);
+}
+
+#root {
+  height: 100%;
+}
+
+.app {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Animações suaves */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scroll suave */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 0, 255, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-magenta);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hot-magenta);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .app {
+    padding: 10px;
+    min-height: 100vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 8px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    min-height: 100vh;
+  }
+}
+
+@media (max-width: 360px) {
+  .app {
+    padding: 5px;
+  }
+}
+
+/* Botões gerais */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Input focus */
+input:focus,
+button:focus {
+  outline: 2px solid var(--hot-pink);
+  outline-offset: 2px;
+}

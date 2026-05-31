@@ -1,0 +1,249 @@
+/* ============================================
+   Otimizações para Dispositivos Móveis e Touch
+   ============================================ */
+
+/* Touch Targets - Mínimo recomendado é 44x44px para toque confortável */
+@media (hover: none) and (pointer: coarse) {
+  /* Buttons */
+  button {
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+
+  .nav-btn {
+    min-height: 44px;
+    padding: 12px 14px;
+  }
+
+  .stats-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .tab-btn {
+    min-height: 40px;
+    padding: 10px 14px;
+  }
+
+  /* Day cells */
+  .day-cell {
+    min-height: 52px;
+    cursor: pointer;
+  }
+
+  .day-cell:not(.empty) {
+    cursor: pointer;
+  }
+
+  /* Delete button - aumentar hit area */
+  .delete-btn {
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+    min-width: 28px;
+  }
+
+  /* Remover hover effects em mobile */
+  button:hover {
+    transform: none;
+  }
+
+  .day-cell:not(.taken):not(.empty):hover {
+    transform: none;
+    box-shadow: var(--shadow);
+  }
+
+  .day-cell.taken:hover {
+    transform: none;
+    box-shadow: 0 6px 20px rgba(255, 0, 255, 0.4);
+  }
+
+  .delete-btn:hover {
+    transform: none;
+  }
+
+  /* Active states para toque */
+  .day-cell:active:not(.empty) {
+    background: linear-gradient(135deg, rgba(255, 230, 255, 0.7), rgba(255, 240, 245, 1));
+    border-color: var(--primary-magenta);
+  }
+
+  .day-cell.taken:active {
+    background: linear-gradient(135deg, var(--hot-magenta), var(--primary-magenta));
+  }
+
+  button:active {
+    opacity: 0.8;
+  }
+
+  /* Desabilitar zoom em input focus */
+  input,
+  button,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  /* Melhorar feedback visual em toque */
+  * {
+    -webkit-tap-highlight-color: rgba(255, 0, 255, 0.2);
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Melhorias para telas pequenas */
+@media (max-width: 480px) {
+  /* Aumentar espaçamento para toque */
+  .day-cell {
+    min-height: 50px;
+  }
+
+  /* Scroll mais suave */
+  .tab-navigation {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Melhorar contraste de toque */
+  .day-cell:active {
+    opacity: 0.9;
+  }
+
+  /* Botões com melhor feedback */
+  .nav-btn:active,
+  .tab-btn:active,
+  .stats-btn:active {
+    filter: brightness(0.95);
+  }
+
+  /* Remover cliques duplos desnecessários */
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Melhorar legibilidade em retrato */
+  body {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+
+  /* Evitar comportamentos padrão indesejados */
+  input:not([type="button"]):not([type="submit"]):not([type="reset"]) {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  /* Melhor feedback visual para elementos focados */
+  button:focus-visible,
+  .day-cell:focus-visible {
+    outline: 2px solid var(--hot-magenta);
+    outline-offset: 2px;
+  }
+}
+
+/* Otimizações para landscape */
+@media (max-height: 500px) and (orientation: landscape) {
+  .calendar-container {
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .app-title {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+  }
+
+  .personalized-message {
+    font-size: 0.9rem;
+    margin-bottom: 3px;
+  }
+
+  .subtitle {
+    display: none;
+  }
+
+  .month-content {
+    padding: 10px;
+  }
+
+  .header {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }
+
+  .navigation-controls {
+    margin-bottom: 10px;
+  }
+}
+
+/* Suporte para dark mode em mobile */
+@media (prefers-color-scheme: dark) {
+  body {
+    color-scheme: dark light;
+  }
+}
+
+/* Suporte para redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .day-cell {
+    aspect-ratio: 1;
+  }
+}
+
+/* Melhor suporte para entrada por teclado */
+@media (pointer: none) {
+  button,
+  .day-cell {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  button:focus-visible,
+  .day-cell:focus-visible {
+    outline: 3px solid var(--hot-magenta);
+    outline-offset: 2px;
+  }
+}
+
+/* Otimizações de performance para mobile */
+@media (max-width: 480px) {
+  .tab-navigation {
+    will-change: scroll-position;
+  }
+
+  .day-cell {
+    will-change: transform, background-color;
+  }
+}
+
+/* Suporte para landscape em tela grande */
+@media (max-width: 1024px) and (orientation: landscape) {
+  .calendar-container {
+    padding: 15px;
+  }
+
+  .month-content {
+    padding: 15px;
+  }
+}
+
+/* Ajustes para notch areas em smartphones */
+@supports (padding: max(0px)) {
+  .app {
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
